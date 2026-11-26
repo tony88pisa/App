@@ -1,0 +1,8 @@
+name: CI
+on: [push]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: node -e "const m=require('./math.js'); if(typeof m.multiply!=='function') process.exit(1)"
+      - run: node --test
